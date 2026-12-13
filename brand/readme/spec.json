@@ -1,0 +1,147 @@
+{
+  "$schema": "https://raw.githubusercontent.com/grassclaw/markframe/main/spec.schema.json",
+  "extends": "../theme.json",
+  "attribution": false,
+  "divider": true,
+  "hero": {
+    "wordmark": "env",
+    "eyebrow": "ZXDEV  ·  ZERO-DEP GO BOOTSTRAP",
+    "headline": [
+      "Struct-tag config,",
+      "and daemon plumbing."
+    ],
+    "headline_second_accent": "cyan",
+    "subtitle": "Populate Go structs from tags, env vars, and CLI flags — with graceful lifecycle, paths, file locks, expiry, and gob persistence.",
+    "chips": [
+      { "label": "Go 1.26+", "accent": "cyan" },
+      { "label": "0 External Deps", "accent": "teal" },
+      { "label": "Stdlib Only", "accent": "blue" },
+      { "label": "MIT", "accent": "violet" }
+    ],
+    "schematic": {
+      "title": "ENV BOOTSTRAP",
+      "left": { "title": "STRUCT", "sub": "tags" },
+      "center": { "title": "CONFIGURE", "sub1": "env + flags", "sub2": "override order" },
+      "right": { "title": "RUNTIME", "sub": "graceful" },
+      "status": "go get github.com/zxdev/env",
+      "status_accent": "teal"
+    }
+  },
+  "nav": [
+    { "label": "Documentation", "url": "#documentation", "accent": "cyan" },
+    { "label": "Quick Start", "url": "#quick-start", "accent": "blue" },
+    { "label": "Highlights", "url": "#highlights", "accent": "teal" },
+    { "label": "API Summary", "url": "#api-summary", "accent": "violet" },
+    { "label": "pkg.go.dev ↗", "url": "https://pkg.go.dev/github.com/zxdev/env", "accent": "amber" }
+  ],
+  "cards": [
+    {
+      "eyebrow": "STRUCT TAGS  ·  NO FLAG PKG",
+      "title": "Config Without Boilerplate",
+      "accent": "cyan",
+      "url": "docs/user-guide.md",
+      "lines": "Populate strings, bools, numerics, and derived types from default tags, env vars, flags, and env.Commands subcommands.",
+      "footer": "ENV.NEWENV(&P)  ·  DOCS/USER-GUIDE.MD"
+    },
+    {
+      "eyebrow": "DAEMONS  ·  STDLIB ONLY",
+      "title": "Graceful Lifecycle & Utilities",
+      "accent": "teal",
+      "url": "example/main.go",
+      "lines": "Signal-aware startup/shutdown, Etc/Srv/Var/Tmp paths, file locks, TTL scratch cleanup, and gob persistence.",
+      "footer": "ENV.NEWGRACEFUL()  ·  EXAMPLE/MAIN.GO"
+    }
+  ],
+  "blocks": {
+    "env-layers": {
+      "type": "diagram",
+      "variant": "layers",
+      "title": "ZXDEV/ENV PACKAGE SURFACE",
+      "meta": "ZERO DEPENDENCIES · GO 1.26+",
+      "caption": "FIG 1 — STRUCT-TAG CLI/ENV CONFIGURATION PAIRED WITH STANDARD DAEMON RUNTIME UTILITIES",
+      "layers": [
+        {
+          "label": "CONFIGURATION",
+          "sub": "CLI, Env & JSON",
+          "accent": "cyan",
+          "items": ["Struct Tags & Defaults", "Flags & Env Overrides", "env.Commands & Conf"],
+          "tag": "PARSE"
+        },
+        {
+          "label": "DAEMON RUNTIME",
+          "sub": "Process Plumbing",
+          "accent": "teal",
+          "items": ["env.NewGraceful / Sig", "env.Path & env.Lock", "env.Expire & Persist"],
+          "tag": "LIFECYCLE"
+        }
+      ]
+    },
+    "sec-docs": {
+      "type": "section",
+      "variant": "monograph",
+      "level": 2,
+      "anchor": "documentation",
+      "index": "01",
+      "eyebrow": "GUIDES & EXAMPLE CLI",
+      "title": "Documentation",
+      "meta": "DOCS/ + EXAMPLE/MAIN.GO",
+      "accent": "cyan"
+    },
+    "sec-quickstart": {
+      "type": "section",
+      "variant": "monograph",
+      "level": 2,
+      "anchor": "quick-start",
+      "index": "02",
+      "eyebrow": "STRUCT TAGS IN ACTION",
+      "title": "Quick Start",
+      "meta": "ENV.NEWENV(&P)",
+      "accent": "blue"
+    },
+    "sec-highlights": {
+      "type": "section",
+      "variant": "monograph",
+      "level": 2,
+      "anchor": "highlights",
+      "index": "03",
+      "eyebrow": "CORE CAPABILITIES",
+      "title": "Highlights",
+      "meta": "FLAGS · SUBCOMMANDS · LIFECYCLE",
+      "accent": "teal"
+    },
+    "sec-api": {
+      "type": "section",
+      "variant": "monograph",
+      "level": 2,
+      "anchor": "api-summary",
+      "index": "04",
+      "eyebrow": "PUBLIC SYMBOLS",
+      "title": "API Summary",
+      "meta": "11 EXPORTED ENTRY POINTS",
+      "accent": "violet"
+    },
+    "env-api-table": {
+      "type": "table",
+      "variant": "booktabs",
+      "caption": "TABLE 1 — EXPORTED SYMBOLS IN GITHUB.COM/ZXDEV/ENV",
+      "copy_fallback": true,
+      "columns": [
+        { "label": "Symbol", "style": "mono" },
+        { "label": "Purpose", "style": "sans" }
+      ],
+      "rows": [
+        ["env.NewEnv / Configure", "parse & populate tagged structs, return *env.Path"],
+        ["env.Commands", "go-tool style subcommand dispatch"],
+        ["env.Options", "configure Silent / NoHelp / SetENV / NoExit"],
+        ["env.Path", "standard environment directories (Etc / Srv / Var / Tmp)"],
+        ["env.Conf", "JSON config file with default: tag support"],
+        ["env.Dir", "ensure a directory tree exists"],
+        ["env.Lock", "single-instance file lock"],
+        ["env.Expire", "TTL-based scratch-file cleanup (graceful Init)"],
+        ["env.Persist / Map", "gob persistence with optional expiry"],
+        ["env.NewGraceful", "graceful startup/shutdown controller"],
+        ["env.Shutdown", "minimal signal/context shutdown helper"]
+      ]
+    }
+  }
+}
